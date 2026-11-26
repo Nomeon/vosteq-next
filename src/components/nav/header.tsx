@@ -57,6 +57,11 @@ const menuData = [
       { name: 'Werken bij Vosteq', href: '/over-vosteq/werken-bij-vosteq' },
       { name: 'MVO-beleid', href: '/over-vosteq/mvo-beleid' },
     ]
+  },
+  {
+    title: 'Whitepaper',
+    href: '/whitepaper',
+    links: []
   }
 ]
 
@@ -160,13 +165,13 @@ const Header = () => {
         </NavigationMenu>
 
         {/* Mobile Menu */}
-        <div className={`${isMenuOpen ? 'open' : ''} absolute menu h-dvh w-full bg-wit pt-24 flex flex-col justify-between duration-500 transition-all`}>
+        <div className={`${isMenuOpen ? 'open' : ''} absolute menu h-dvh w-full bg-wit pt-24 flex flex-col justify-between overflow-y-auto duration-500 transition-all`}>
           <Accordion type='single' collapsible className='container text-paars'>
             {menuData.map((section, idx) => (
               <AccordionSection key={idx} title={section.title} href={section.href} links={section.links} />
             ))}
           </Accordion>
-          <div className='h-24 bg-groen flex flex-row items-center container'>
+          <div className='h-24 shrink-0 bg-groen flex flex-row items-center container'>
             <Link href='/contact' className='font-aktiv-grotesk text-wit font-bold w-1/3 flex justify-start'>Contact</Link>
             {/* <button className='h-8 w-1/3 flex justify-center'> */}
             <Link
@@ -184,8 +189,8 @@ const Header = () => {
           </div>
         </div>
       </div>
-      <Link href='/contact' className='group flex ml-auto items-center justify-center bg-groen w-44 hover:bg-donkergroen duration-200 max-lg:hidden'>
-        <p className='text-wit font-aktiv-grotesk duration-200 group-hover:scale-105'>Contact</p>
+      <Link href='/contact' className='flex ml-auto items-center justify-center bg-groen w-44 hover:bg-donkergroen duration-200 max-lg:hidden'>
+        <p className='text-wit font-aktiv-grotesk'>Contact</p>
       </Link>
     </header>
   )

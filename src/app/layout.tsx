@@ -12,10 +12,10 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
 
   return (
     <html lang={locale}>
-      <body className="font-aptos">
+      <body className="flex min-h-dvh flex-col font-aptos">
         <LocaleProvider value={locale}>
           <Header />
-          <main>
+          <main className="flex-1">
             {children}
           </main>
           <Footer />

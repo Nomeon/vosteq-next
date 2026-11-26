@@ -1,5 +1,8 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+	outputFileTracingIncludes: {
+		"/api/whitepaper": ["./src/app/api/whitepaper/*.pdf"]
+	},
 	images: {
 		remotePatterns: [
 			{
