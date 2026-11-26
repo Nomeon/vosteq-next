@@ -1,25 +1,27 @@
 import 'leaflet/dist/leaflet.css'
 import "./globals.css";
 import { GoogleAnalytics } from '@next/third-parties/google'
-import { LanguageProvider } from "@inlang/paraglide-next"
-import { languageTag } from "@/paraglide/runtime.js"
+import { LocaleProvider } from "@/components/nav/locale-navigation";
+import { getLocale } from "@/lib/request-locale";
 import { Header } from "@/components/nav/header";
 import { Footer } from "@/components/nav/footer";
 import { ReactNode } from 'react';
 
-export default function RootLayout({ children }: Readonly<{ children: ReactNode }>) {
+export default async function RootLayout({ children }: Readonly<{ children: ReactNode }>) {
+  const locale = await getLocale();
+
   return (
-    <LanguageProvider>
-      <html lang={languageTag()}> 
-        <body className="font-aptos">
+    <html lang={locale}>
+      <body className="font-aptos">
+        <LocaleProvider value={locale}>
           <Header />
           <main>
             {children}
           </main>
           <Footer />
-        </body>
+        </LocaleProvider>
         <GoogleAnalytics gaId='G-JQWNNG2LK8' />
-      </html>
-    </LanguageProvider>
+      </body>
+    </html>
   );
 }

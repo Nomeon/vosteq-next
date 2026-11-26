@@ -143,26 +143,26 @@ function testMail() {
 
 export const formSchema = z.object({
   topic: z.string({
-    required_error: 'Kies een topic',
+    error: (issue) => issue.input === undefined ? 'Kies een topic' : undefined,
   }).min(1, {
     message: 'Kies een topic',
   }),
   naam: z.string({
-    required_error: 'Vul je naam in',
+    error: (issue) => issue.input === undefined ? 'Vul je naam in' : undefined,
   }).min(3, {
     message: 'Naam moet minimaal 3 tekens bevatten',
   }).max(50, {
     message: 'Naam kan maximaal 50 tekens bevatten',
   }),
   onderwerp: z.string({
-    required_error: 'Vul een onderwerp in',  
+    error: (issue) => issue.input === undefined ? 'Vul een onderwerp in' : undefined,
   }).min(3, {
     message: 'Onderwerp moet minimaal 3 tekens bevatten',
   }).max(50, {
     message: 'Onderwerp kan maximaal 50 tekens bevatten',
   }),
   email: z.string({
-    required_error: 'Vul je e-mailadres in',
+    error: (issue) => issue.input === undefined ? 'Vul je e-mailadres in' : undefined,
   }).email({
     message: 'Dit is geen geldig e-mailadres',
   }),
@@ -194,7 +194,7 @@ export function ContactForm() {
   async function handleCaptchaSubmission(token: string | null) {
     try {
       if (token) {
-        await fetch("/api/captcha", {
+        const response = await fetch("/api/captcha", {
           method: "POST",
           headers: {
             Accept: "application/json",
@@ -202,7 +202,7 @@ export function ContactForm() {
           },
           body: JSON.stringify({ token }),
         });
-        setIsVerified(true);
+        setIsVerified(response.ok);
       }
     } catch (e) {
       setIsVerified(false);

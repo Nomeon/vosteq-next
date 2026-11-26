@@ -1,15 +1,13 @@
 import type { Metadata } from "next";
 import { ContactForm } from "@/components/vosteq/contact-form";
+import { ContactMap } from "@/components/vosteq/contact-map";
 import DecoRight from "@/components/vosteq/deco-right";
 import { Icon } from "@iconify/react";
-import dynamic from 'next/dynamic';
 
 export const metadata: Metadata = {
   title: "Neem contact op met Vosteq | Vosteq",
   description: "Ontdek hoe Vosteq jouw bedrijf kan helpen met procesoptimalisatie en innovatie. Neem vandaag nog contact op voor een vrijblijvend gesprek en ontdek de mogelijkheden!",
 };
-
-const DynamicMapComponent = dynamic(() => import('@/components/vosteq/map-component'), { ssr: false });
 
 export default function Contact() {
   return (
@@ -59,7 +57,7 @@ export default function Contact() {
             </div>
           </div>
           <div className="lg:w-1/2 w-full h-full lg:p-16 max-lg:pb-16">
-            <DynamicMapComponent />
+            <ContactMap />
           </div>
         </div>
       </div>

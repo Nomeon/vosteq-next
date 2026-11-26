@@ -1,5 +1,3 @@
-import axios from "axios";
-
 export async function POST(req: Request) {
   if (req.method !== "POST") {
     return new Response(
@@ -10,20 +8,30 @@ export async function POST(req: Request) {
 
   const data = await req.json();
   const { token } = data;
-  const secretKey: string | undefined = process.env.RECAPTCHA_SECRET_KEY;
+  const secretKey = process.env.RECAPTCHA_SECRET_KEY;
 
-  if (!token) {
+  if (typeof token !== "string" || !token) {
     return new Response(JSON.stringify({ message: "Token not found" }), {
       status: 405,
     });
   }
 
-  try {
-    const response = await axios.post(
-      `https://www.google.com/recaptcha/api/siteverify?secret=${secretKey}&response=${token}`,
-    );
+  if (!secretKey) {
+    return Response.json({ message: "Internal Server Error" }, { status: 500 });
+  }
 
-    if (response.data.success) {
+  try {
+    const response = await fetch("https://www.google.com/recaptcha/api/siteverify", {
+      method: "POST",
+      body: new URLSearchParams({ secret: secretKey, response: token }),
+    });
+
+    if (!response.ok) {
+      return Response.json({ message: "Internal Server Error" }, { status: 500 });
+    }
+
+    const verification = await response.json();
+    if (verification.success === true) {
       console.log('captcha verified');
       return new Response(JSON.stringify({ message: "Success" }), {
         status: 200,

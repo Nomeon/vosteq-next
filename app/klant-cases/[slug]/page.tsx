@@ -9,16 +9,18 @@ async function getCaseData(slug: string) {
   return allCases.length ? allCases[0] : notFound();
 }
 
-export async function generateMetadata({ params }: { params: { slug: string } }): Promise<Metadata> {
-  const caseData = await getCaseData(params.slug);
+export async function generateMetadata({ params }: PageProps<'/klant-cases/[slug]'>): Promise<Metadata> {
+  const { slug } = await params;
+  const caseData = await getCaseData(slug);
   return {
     title: `${caseData.seoData.title} | Vosteq`,
     description: caseData.seoData.description,
   };
 }
 
-export default async function CasePage({ params }: { params: { slug: string } }) {
-  const caseData = await getCaseData(params.slug);
+export default async function CasePage({ params }: PageProps<'/klant-cases/[slug]'>) {
+  const { slug } = await params;
+  const caseData = await getCaseData(slug);
   
   const procesaanpak = caseData.procesaanpak 
     ? caseData.procesaanpak.replace(/\n/g, '<br/>') 

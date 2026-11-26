@@ -1,7 +1,6 @@
 "use client";
 
 import { useState, useRef } from "react";
-import { Badge3D } from "./badge";
 import {
   Form,
   FormControl,
@@ -23,9 +22,6 @@ export default function Page() {
   const [submitted, setSubmitted] = useState(false);
   const recaptchaRef = useRef<ReCAPTCHA>(null);
   const [isVerified, setIsVerified] = useState(false);
-  const [firstName, setFirstName] = useState("");
-  const [lastName, setLastName] = useState("");
-  const [companyName, setCompanyName] = useState("");
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
 
   const form = useForm<z.infer<typeof formSchema>>({
@@ -43,7 +39,7 @@ export default function Page() {
   async function handleCaptchaSubmission(token: string | null) {
     try {
       if (token) {
-        await fetch("/api/captcha", {
+        const response = await fetch("/api/captcha", {
           method: "POST",
           headers: {
             Accept: "application/json",
@@ -51,7 +47,7 @@ export default function Page() {
           },
           body: JSON.stringify({ token }),
         });
-        setIsVerified(true);
+        setIsVerified(response.ok);
       }
     } catch (e) {
       setIsVerified(false);
@@ -77,9 +73,6 @@ export default function Page() {
     }
 
     setErrorMessage(null);
-    setFirstName(data.voornaam);
-    setLastName(data.achternaam);
-    setCompanyName(data.bedrijfsnaam);
     setSubmitted(true);
   }
 
@@ -290,27 +283,12 @@ export default function Page() {
           </div>
         </div>
       ) : (
-        <>
-          <div className="flex h-[calc(100vh-8rem)] items-center justify-center gap-4 container flex-col lg:flex-row">
-            <div className="h-1/3 lg:h-full flex flex-col w-full lg:w-1/2 justify-center items-center gap-8">
-              <h1 className="text-paars text-2xl max-lg:text-center">
-                Bedankt voor je aanmelding!
-              </h1>
-              <p className="text-paars text-base lg:text-xl font-aktiv-grotesk text-center">
-                Houd je mail in de gaten — binnenkort ontvang je meer informatie
-                over Ode aan de makers op 25 september. Noteer de datum alvast
-                in de agenda. We kijken uit naar je komst.
-              </p>
-            </div>
-            <div className="w-full lg:w-1/2 h-2/3 lg:h-full max-lg:h-96">
-              <Badge3D
-                firstName={firstName}
-                lastName={lastName}
-                companyName={companyName}
-              />
-            </div>
-          </div>
-        </>
+        <div role="status" className="container flex flex-col items-center gap-4 py-16 text-center">
+          <h2 className="text-paars text-2xl">Bedankt voor je aanmelding!</h2>
+          <p className="text-paars font-aktiv-grotesk">
+            Je bent aangemeld voor de nieuwsbrief van Vosteq.
+          </p>
+        </div>
       )}
     </div>
   );

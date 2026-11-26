@@ -1,8 +1,8 @@
 'use client'
 
 import Image from 'next/image';
-import { Link } from "@/lib/i18n";
-import { usePathname } from "@/lib/i18n";
+import { usePathname } from "next/navigation";
+import { Link } from "./locale-navigation";
 import { Icon } from '@iconify/react';
 import {
   NavigationMenu,
@@ -68,21 +68,17 @@ const MenuSection: FC<MenuSectionProps> = ({ title, href, links }) => (
       </NavigationMenuTrigger>
       <NavigationMenuContent className='flex flex-col p-6'>
         {links.map((link, idx) => (
-          <Link key={idx} href={link.href} legacyBehavior passHref>
-            <NavigationMenuLink className='w-auto pr-2 text-base whitespace-nowrap border-b text-paars border-paars hover:font-semibold hover:text-donkergroen hover:border-donkergroen'>
-              {link.name}
-            </NavigationMenuLink>
-          </Link>
+          <NavigationMenuLink key={idx} asChild className='w-auto pr-2 text-base whitespace-nowrap border-b text-paars border-paars hover:font-semibold hover:text-donkergroen hover:border-donkergroen'>
+            <Link href={link.href}>{link.name}</Link>
+          </NavigationMenuLink>
         ))}
       </NavigationMenuContent>
     </NavigationMenuItem>
     :
     <NavigationMenuItem>
-      <Link href={href!} legacyBehavior passHref>
-        <NavigationMenuLink className='w-auto pr-2 no-underline font-aktiv-grotesk text-base whitespace-nowrap text-paars font-medium hover:text-donkergroen hover:border-donkergroen'>
-          {title}
-        </NavigationMenuLink>
-      </Link>
+      <NavigationMenuLink asChild className='w-auto pr-2 no-underline font-aktiv-grotesk text-base whitespace-nowrap text-paars font-medium hover:text-donkergroen hover:border-donkergroen'>
+        <Link href={href!}>{title}</Link>
+      </NavigationMenuLink>
     </NavigationMenuItem>
 );
 
